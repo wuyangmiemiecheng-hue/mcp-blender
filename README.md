@@ -1,6 +1,6 @@
 # mcp-blender
 
-这是我用 Codex 辅助 Blender 建模的个人仓库。通过 MCP，可以直接在对话里查看当前场景、调整物体和材质，并从 Blender 取回视口图，检查构图和灯光。
+这是我基于 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) 持续优化和维护的个人版本。目前我主要整理项目文档，完善 Codex 的安装和使用说明。我用它在对话里查看 Blender 场景、调整物体和材质，再通过视口图检查构图和灯光。
 
 要在 Codex 中使用这份源码，请参阅 [Codex 插件安装说明](#codex-plugin-recommended)。下文的在线安装脚本和 PyPI 包会安装公开发行版。
 
