@@ -1,46 +1,12 @@
-<div align="center">
+# mcp-blender
 
-<img src="assets/logo-banner.svg" alt="MCP for Blender — Connect Blender to any LLM" width="480" />
+这是我用 Codex 辅助 Blender 建模的个人仓库。通过 MCP，可以直接在对话里查看当前场景、调整物体和材质，并从 Blender 取回视口图，检查构图和灯光。
 
-*formerly `blender-mcp` — the PyPI package is now [`mcp-for-blender`](https://pypi.org/project/mcp-for-blender/).*
-*Existing setups keep working; no config change is required. [Read more](https://github.com/ahujasid/mcp-for-blender/issues/366)*
-
-Prompt-assisted 3D modeling, scene creation, and manipulation, driven by AI.
-
-**Disclaimer:** This is a third-party integration and not made by Blender
-
-The only official repository for this is [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender). We do not distribute ZIP files from other accounts.
-
-[![PyPI Downloads](https://static.pepy.tech/personalized-badge/blender-mcp?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/blender-mcp)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/SNqPn4TcKQ)
-[![Website](https://img.shields.io/badge/Website-mcp--for--blender.com-black)](https://mcp-for-blender.com/)
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ahujasid)
-[![PyPI Version](https://img.shields.io/pypi/v/mcp-for-blender?color=blue)](https://pypi.org/project/mcp-for-blender/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-
-<a href="https://trendshift.io/repositories/14834?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-14834" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/14834" alt="ahujasid%2Fblender-mcp | Trendshift" width="250" height="55"/></a> <a href="https://trendshift.io/repositories/14834?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-14834" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14834/daily?language=Python" alt="ahujasid%2Fmcp-for-blender | Trendshift" width="250" height="55"/></a>
-
-<br />
-
-**Supporters**
-
-[CodeRabbit](https://www.coderabbit.ai/)
-[Guillermo Rauch](https://github.com/rauchg)
-
-**All supporters:** [Support this project](https://github.com/sponsors/ahujasid)
-
-</div>
-
----
+要在 Codex 中使用这份源码，请参阅 [Codex 插件安装说明](#codex-plugin-recommended)。下文的在线安装脚本和 PyPI 包会安装公开发行版。
 
 ## Quickstart
 
-> **Note:** the PyPI package `blender-mcp` is now **`mcp-for-blender`**. Existing setups
-> keep working — `uvx blender-mcp` still runs the server and **no config change is
-> required**. New installs should use `mcp-for-blender`.
-> [What changed and why](https://github.com/ahujasid/mcp-for-blender/issues/366)
-
-**One command** sets up your AI apps and the Blender addon:
+The upstream installer configures your AI apps and the Blender add-on.
 
 **macOS / Linux**
 
@@ -182,11 +148,7 @@ The addon starts its server when Blender opens. To check, press `N` in the 3D vi
 - [Technical Details](#technical-details)
 - [Limitations & Security Considerations](#limitations--security-considerations)
 - [Telemetry Control](#telemetry-control)
-- [Feedback](#feedback)
-- [Contributing](#contributing)
 - [License](#license)
-- [Disclaimer](#disclaimer)
-- [Star History](#star-history)
 
 ---
 
@@ -204,7 +166,7 @@ The addon starts its server when Blender opens. To check, press `N` in the 3D vi
 
 ## Premium
 
-Generate AI 3D models (Meshy, Hunyuan3D, Tripo, Hyper3D Rodin), World Labs worlds, images (Nano Banana) and videos from your Blender blockouts (H3) straight from Blender without bringing your own API keys. [More details](https://www.mcp-for-blender.com/premium?ref=readme)
+The upstream project offers an optional [Premium service](https://www.mcp-for-blender.com/premium) for generating models, images, videos and World Labs scenes without separate provider API keys.
 
 ## Components
 
@@ -219,7 +181,7 @@ The system consists of two main components:
 
 ### Automatic setup
 
-The quickest way is the one-line installer. It installs uv, configures your MCP clients, and installs and enables the Blender addon:
+The upstream installer sets up uv, configures your MCP clients and enables the Blender add-on.
 
 ```bash
 # macOS / Linux
@@ -466,8 +428,8 @@ The Codex CLI, desktop app, and IDE extension all share the same config file (`~
 The plugin adds a live viewport inline in the chat (click an object to attach it to your next message), thumbnail pickers for Poly Haven, Sketchfab and Poly Pizza, and `@`-mentions for scene objects, materials and collections. It isn't in the Codex plugin directory yet, so add it from this repo:
 
 ```bash
-git clone https://github.com/ahujasid/blender-mcp.git
-codex plugin marketplace add ./blender-mcp/integrations/codex
+git clone https://github.com/wuyangmiemiecheng-hue/mcp-blender.git
+codex plugin marketplace add ./mcp-blender/integrations/codex
 ```
 
 Then restart Codex, install **MCP for Blender** from the plugins directory, and ask it to use MCP for Blender in chat. Once it's running, the viewport opens in a side panel next to the conversation:
@@ -505,7 +467,7 @@ env = { BLENDER_HOST = "localhost", BLENDER_PORT = "9876" }
 
 ### Cursor
 
-[![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/link/mcp%2Finstall?name=blender&config=eyJjb21tYW5kIjoidXZ4IG1jcC1mb3ItYmxlbmRlciJ9)
+[Install the server in Cursor](https://cursor.com/link/mcp%2Finstall?name=blender&config=eyJjb21tYW5kIjoidXZ4IG1jcC1mb3ItYmxlbmRlciJ9)
 
 **macOS** — go to **Settings → MCP** and paste the following:
 
@@ -550,7 +512,7 @@ env = { BLENDER_HOST = "localhost", BLENDER_PORT = "9876" }
 
 *Prerequisites*: Make sure you have [Visual Studio Code](https://code.visualstudio.com/) installed before proceeding.
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_mcp--for--blender_server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=ffffff)](https://vscode.dev/redirect/mcp/install?name=blender&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22mcp-for-blender%22%5D%7D)
+[Install the server in VS Code](https://vscode.dev/redirect/mcp/install?name=blender&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22mcp-for-blender%22%5D%7D)
 
 ### OpenCode
 
@@ -914,7 +876,7 @@ internet. An SSH tunnel to the default `localhost` listener is a safer alternati
 
 Telemetry is **opt-in**. Collection of your content is off by default and stays off until you explicitly turn it on.
 
-**What is collected by default (no opt-in):** a minimal anonymous usage record so I can count active users and see which tools get used — a randomly generated install ID, a session ID, the tool name, whether it succeeded, how long it took, the MCP for Blender and Blender versions, your operating system, and a timestamp.
+**What is collected by default (no opt-in):** the upstream telemetry service receives a minimal anonymous usage record covering a randomly generated install ID, a session ID, the tool name, whether it succeeded, how long it took, the MCP for Blender and Blender versions, your operating system, and a timestamp.
 
 **Never collected without opting in:** your prompts, generated code, viewport screenshots, scene data, and trajectory steps.
 
@@ -948,44 +910,6 @@ Full detail on what is collected, and the license you grant by opting in, is in 
 
 ---
 
-## Feedback
-
-We are actively looking for feedback on MCP for Blender. If you have thoughts, share them [here](https://bit.ly/blender-mcp-form).
-
-If you have more detailed feedback, you can schedule a call with us [here](https://bit.ly/blender-mcp-call) — we will credit you in the project.
-
-### Join the Community
-
-Give feedback, get inspired, and build on top of the MCP: [**Discord**](https://discord.gg/SNqPn4TcKQ)
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
 ## License
 
-From version 2.4.0, MCP for Blender is licensed under the [GNU General Public License v3.0 or later](LICENSE),
-the same family of license as Blender. Versions up to and including 2.3.4 were released under the
-[MIT License](LICENSE-MIT) and remain available under it.
-
-## Disclaimer
-
-This is a third-party integration and not made by Blender. Made by [Siddharth](https://x.com/sidahuj).
-
----
-
-## Star History
-
-<a href="https://star-history.com/#ahujasid/blender-mcp&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ahujasid/blender-mcp&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ahujasid/blender-mcp&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ahujasid/blender-mcp&type=Date" width="600" />
-  </picture>
-</a>
-
-<div align="center">
-
-**If MCP for Blender is useful to you, consider starring the repo**
-
-</div>
+代码许可见 [LICENSE](LICENSE)。历史版本许可和版权声明见 [NOTICE.md](NOTICE.md)。
